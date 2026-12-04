@@ -771,20 +771,20 @@ footer {
   <div class="section-inner">
     <div class="safety-head">
       <div>
-        <span class="eyebrow safety-eyebrow">AI safety research</span>
+        <span class="eyebrow safety-eyebrow">AI safety, evaluation &amp; governance</span>
         <h2 class="section-h">What goes wrong when AI agents <em>run the operation?</em></h2>
-        <p class="section-p">Supply chains are the oldest multi-agent systems we have. AGORA Lab uses decades of operations research on how they fail to test the safety of AI agents in real operations, and how people keep meaningful oversight of them.</p>
+        <p class="section-p">Supply chains are the oldest multi-agent systems we have. AGORA Lab uses decades of operations research and reliability engineering to evaluate AI agents, design oversight that works, and govern populations of agents that fail together.</p>
       </div>
       <a class="btn-safety safety-cta" href="ai-safety.html">AI Safety Projects →</a>
     </div>
     <div class="safety-threads">
-      <div class="safety-thread"><span class="safety-num">1</span><div><strong>Emergent multi-agent risk.</strong> Can AI agents that each act safely still form a system that fails?</div></div>
-      <div class="safety-thread"><span class="safety-num">2</span><div><strong>Human oversight.</strong> When data is scarce, do operators over-rely or under-rely on AI recommendations?</div></div>
-      <div class="safety-thread"><span class="safety-num">3</span><div><strong>Decision power.</strong> As decisions shift to algorithms, who loses judgment and the ability to contest outcomes?</div></div>
+      <div class="safety-thread"><span class="safety-num">1</span><div><strong>Evaluating AI agents.</strong> How do LLM agents behave in operational settings, and when can we trust an evaluation?</div></div>
+      <div class="safety-thread"><span class="safety-num">2</span><div><strong>Oversight of AI decisions.</strong> Who should decide, and when does a reviewer add independent scrutiny?</div></div>
+      <div class="safety-thread"><span class="safety-num">3</span><div><strong>Governing agent populations.</strong> Agents assessed one at a time can still fail together. How do we detect it?</div></div>
     </div>
     <div class="safety-evidence">
-      <span class="safety-badge">Released · Nov 2026</span>
-      <span><strong>MANGO Arena</strong>, an open-source testbed where four LLM agents run a disrupted supply chain, with its first paper submitted to arXiv. <a href="https://doi.org/10.5281/zenodo.24325448" target="_blank" rel="noopener">Code &amp; logs on Zenodo</a></span>
+      <span class="safety-badge">arXiv · Nov 2026</span>
+      <span><strong>MANGO Arena</strong>: in an open-source testbed, LLM agents running a disrupted supply chain amplified demand swings up to 179× at the supplier, and results shifted up to 17× between reruns. <a href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">Read the preprint</a></span>
     </div>
   </div>
 </section>
@@ -926,7 +926,7 @@ footer {
         <div class="project-pillar">Pillar A</div>
         <div>
           <p class="project-title">MANGO Arena — A Supply-Chain Testbed for LLM Agents Under Disruption</p>
-          <p class="project-sub">Open-source software · v0.1.0 · MIT licence · Four LLM agents run a serial supply chain adapted from MANGO · Environment, rule engine, reference agents, LLM runner &amp; all pilot logs · <a href="https://doi.org/10.5281/zenodo.24325448" target="_blank" rel="noopener">Zenodo DOI</a> · <a href="ai-safety.html">AI safety research</a></p>
+          <p class="project-sub">Open-source software · MIT licence · Four LLM agents run a serial supply chain adapted from MANGO · Environment, rule engine, reference agents, LLM runner &amp; all pilot logs · <a href="https://doi.org/10.5281/zenodo.24325447" target="_blank" rel="noopener">Zenodo DOI</a> · <a href="ai-safety.html">AI safety research</a></p>
         </div>
         <span class="project-status status-awarded">Released</span>
       </div>
@@ -934,9 +934,17 @@ footer {
         <div class="project-pillar">Pillar A</div>
         <div>
           <p class="project-title">MANGO Arena: Same Seeds, Different Chains — Evaluating LLM Agents in a Disrupted Supply Chain</p>
-          <p class="project-sub">Preprint · Submitted to arXiv November 2026 · Code &amp; logs on <a href="https://doi.org/10.5281/zenodo.24325448" target="_blank" rel="noopener">Zenodo</a></p>
+          <p class="project-sub">Preprint · <a href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">arXiv:2611.23613</a> · November 2026 · Code &amp; logs on <a href="https://doi.org/10.5281/zenodo.24325447" target="_blank" rel="noopener">Zenodo</a></p>
         </div>
-        <span class="project-status status-prep">Submitted</span>
+        <span class="project-status status-awarded">Preprint</span>
+      </div>
+      <div class="project-row">
+        <div class="project-pillar">Pillar A</div>
+        <div>
+          <p class="project-title">Correlated Harm in the AI Forest: An Engineering Perspective on the Charter of the AI Forest</p>
+          <p class="project-sub">Journal article · Under review, <em>Computer Law &amp; Security Review</em> · Common-cause failure analysis for AI agent populations: correlation layers, a black-box common-shock test and a dependency registry · <a href="ai-safety.html#correlated-harm">AI safety, evaluation &amp; governance</a></p>
+        </div>
+        <span class="project-status status-prep">Under review</span>
       </div>
       <div class="project-row">
         <div class="project-pillar">Pillar O</div>
@@ -1381,7 +1389,7 @@ footer {
           <span class="news-badge nbadge-grant">Open Release</span>
         </div>
         <div class="news-title">MANGO Arena — Open Testbed for LLM Agents &amp; First Preprint</div>
-        <div class="news-body">Released MANGO Arena, an open-source testbed in which four LLM agents run a serial supply chain adapted from the MANGO classroom game. The release includes the environment, rule engine, scripted reference agents, LLM runner, every logged pilot decision and the experiment log. The accompanying paper, "MANGO Arena: Same Seeds, Different Chains — Evaluating LLM Agents in a Disrupted Supply Chain," has been submitted to arXiv. Part of AGORA Lab's <a href="ai-safety.html">AI safety research</a>. <a href="https://doi.org/10.5281/zenodo.24325448" target="_blank" rel="noopener">Zenodo</a></div>
+        <div class="news-body">Released MANGO Arena, an open-source testbed in which four LLM agents run a serial supply chain adapted from the MANGO classroom game. The release includes the environment, rule engine, scripted reference agents, LLM runner, every logged pilot decision and the experiment log. The accompanying paper, "MANGO Arena: Same Seeds, Different Chains — Evaluating LLM Agents in a Disrupted Supply Chain," is available as <a href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">arXiv:2611.23613</a>. Part of AGORA Lab's <a href="ai-safety.html">AI safety research</a>. <a href="https://doi.org/10.5281/zenodo.24325447" target="_blank" rel="noopener">Zenodo</a></div>
         <div class="news-source">Zenodo · arXiv · AGORA Lab</div>
       </div>
 
