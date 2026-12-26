@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>People — AGORA Lab</title>
+<meta name="description" content="The people of AGORA Lab at Bowling Green State University: lab lead, students and collaborators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --terra-dark: #1A120A;
+  --terra-deep: #3D1F0A;
+  --terra: #8B5E3C;
+  --terra-mid: #C4956A;
+  --terra-light: #F5EBE0;
+  --terra-pale: #FDF8F4;
+  --green-deep: #1E3A30;
+  --green: #2C4A3E;
+  --green-mid: #6B9E8A;
+  --green-pale: #EEF4F1;
+  --text: #1A120A;
+  --text-2: #5C4033;
+  --border: rgba(139,94,60,0.12);
+  --border-2: rgba(139,94,60,0.25);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--terra-pale); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+a { color: var(--terra); }
+ul { list-style: none; }
+[id] { scroll-margin-top: 76px; }
+:focus-visible { outline: 2px solid var(--terra-mid); outline-offset: 3px; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(26,18,10,0.97); backdrop-filter: blur(12px); display: flex; align-items: center; padding: 0 2.5rem; height: 60px; border-bottom: 1px solid rgba(196,149,106,0.15); }
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+.nav-bars { display: flex; align-items: flex-end; gap: 3px; height: 20px; }
+.nav-bars span { width: 4px; border-radius: 1px; display: block; }
+.logo-wordmark { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: #FAF0E6; letter-spacing: 0.06em; }
+.nav-links { display: flex; }
+.nav-link { font-size: 13px; color: rgba(222,184,148,0.95); padding: 0 14px; height: 60px; display: flex; align-items: center; text-decoration: none; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; letter-spacing: 0.02em; white-space: nowrap; }
+.nav-link:hover { color: #FAF0E6; border-bottom-color: rgba(196,149,106,0.4); }
+.nav-link.cta { background: var(--terra); color: #FAF0E6; border-radius: 4px; margin-left: 12px; padding: 0 18px; font-weight: 500; border-bottom: none; height: 36px; align-self: center; }
+.nav-link.cta:hover { background: #A0724A; }
+.nav-link[aria-current="page"] { color: #FAF0E6; border-bottom-color: var(--terra-mid); }
+.nav-toggle { display: none; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: transparent; color: #FAF0E6; border: 1px solid rgba(196,149,106,0.45); border-radius: 4px; font: 500 15px 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+.nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after { display: block; width: 18px; height: 2px; background: #FAF0E6; border-radius: 1px; }
+.nav-toggle-icon { position: relative; }
+.nav-toggle-icon::before, .nav-toggle-icon::after { content: ""; position: absolute; left: 0; }
+.nav-toggle-icon::before { top: -6px; }
+.nav-toggle-icon::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after { top: 0; transform: rotate(-45deg); }
+@media (max-width: 1000px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; background: var(--terra-dark); padding: 0.5rem 1.25rem 1.5rem; max-height: calc(100vh - 60px); overflow-y: auto; border-bottom: 1px solid rgba(196,149,106,0.25); }
+  .nav-links.open { display: flex; }
+  .nav-links .nav-link { height: auto; min-height: 48px; padding: 0 4px; font-size: 17px; color: #FAF0E6; border-bottom: 1px solid rgba(196,149,106,0.18); }
+  .nav-links .nav-link.cta { align-self: stretch; justify-content: center; height: 48px; margin: 1.25rem 0 0; border-bottom: none; }
+}
+
+/* HERO */
+.hero { background: var(--terra-dark); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8rem 4rem 4.5rem; position: relative; overflow: hidden; }
+.hero-bg-pattern { position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(196,149,106,0.03) 80px, rgba(196,149,106,0.03) 81px), repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(196,149,106,0.03) 80px, rgba(196,149,106,0.03) 81px); }
+.hero-tag { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terra-mid); margin-bottom: 2rem; animation: fadeUp 0.8s ease both; }
+.hero-h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.6rem, 6.5vw, 5.6rem); font-weight: 300; line-height: 1.05; color: #FAF0E6; letter-spacing: -0.02em; max-width: 980px; animation: fadeUp 0.8s 0.1s ease both; }
+.hero-h1 em { font-style: italic; color: var(--terra-mid); }
+.hero-sub { font-size: 17px; color: rgba(222,184,148,0.95); max-width: 640px; line-height: 1.75; margin-top: 2rem; animation: fadeUp 0.8s 0.2s ease both; }
+.hero-actions { display: flex; gap: 14px; margin-top: 2.5rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.8s 0.3s ease both; }
+.btn-ghost, .btn-safety { display: inline-block; padding: 13px 28px; border-radius: 3px; text-decoration: none; font-size: 14px; letter-spacing: 0.02em; }
+.btn-ghost { color: rgba(222,184,148,0.95); border: 1px solid rgba(196,149,106,0.35); transition: border-color 0.2s, color 0.2s; }
+.btn-ghost:hover { border-color: rgba(196,149,106,0.7); color: #FAF0E6; }
+.btn-safety { background: var(--green); color: #FAF0E6; font-weight: 500; border: 1px solid var(--green-mid); transition: background 0.2s; }
+.btn-safety:hover { background: var(--green-deep); }
+
+/* SECTIONS */
+section { padding: 5.5rem 4rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terra); margin-bottom: 1.1rem; display: block; }
+.section-h { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--text); letter-spacing: -0.01em; max-width: 760px; margin-bottom: 1.25rem; }
+.section-h em { font-style: italic; color: var(--terra); }
+.section-p { font-size: 15px; color: var(--text-2); line-height: 1.8; max-width: 680px; }
+
+.hero-h1, .section-h { text-wrap: balance; }
+
+/* PEOPLE */
+.hero.hero-people { padding: 7.5rem 4rem 3.5rem; }
+.hero-people .hero-h1 { font-size: clamp(2.6rem, 5.5vw, 4.4rem); }
+.hero-people .hero-sub { margin-top: 1.25rem; }
+.group { display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem 3rem; padding: 2.75rem 0; border-top: 1px solid var(--border-2); }
+.group:first-child { border-top: none; padding-top: 0; }
+.group-h { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; line-height: 1.15; color: var(--text); }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.cards-3 { grid-template-columns: repeat(3, 1fr); }
+.card { background: white; border: 0.5px solid var(--border-2); border-radius: 4px; padding: 1.6rem 1.5rem; }
+.card-lead { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; padding: 2rem; border-top: 3px solid var(--terra); }
+/* The circle shows initials. To use a photo later, put <img src="photos/name.jpg" alt=""> inside it instead of the letters. */
+.avatar { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--terra-dark); color: #DEB894; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 19px; letter-spacing: 0.03em; margin-bottom: 1rem; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-lead .avatar { width: 88px; height: 88px; font-size: 30px; background: var(--terra); color: #FAF0E6; margin-bottom: 0; }
+.p-name { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: var(--text); }
+.card-lead .p-name { font-size: 1.9rem; font-weight: 400; }
+.p-role { font-size: 14px; color: var(--terra); line-height: 1.45; margin-top: 3px; }
+.p-text { font-size: 15px; color: var(--text-2); line-height: 1.65; margin-top: 0.75rem; }
+.p-note { font-size: 14px; color: var(--text-2); line-height: 1.6; margin-top: 0.75rem; }
+.p-link { display: inline-block; margin-top: 0.75rem; padding: 4px 0; font-size: 14px; font-weight: 500; text-underline-offset: 4px; }
+.p-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.1rem; }
+.p-links a { font-size: 14px; color: var(--terra); text-decoration: none; border: 1px solid var(--border-2); border-radius: 3px; padding: 6px 12px; }
+.p-links a:hover { border-color: var(--terra); }
+.open { margin-top: 1rem; background: var(--terra-light); border-radius: 4px; padding: 1.6rem 1.75rem; display: flex; gap: 1rem 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.open-h { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; line-height: 1.2; }
+.open p { font-size: 15px; color: var(--text-2); line-height: 1.6; }
+.btn-open { background: var(--terra); color: #FAF0E6; padding: 12px 24px; border-radius: 3px; text-decoration: none; font-size: 14px; font-weight: 500; }
+.btn-open:hover { background: #A0724A; }
+
+/* FOOTER */
+footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: rgba(196,149,106,0.9); letter-spacing: 0.06em; }
+.footer-text { font-size: 13px; color: rgba(196,149,106,0.85); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; }
+.footer-link { font-size: 13px; color: rgba(196,149,106,0.95); text-decoration: none; letter-spacing: 0.04em; }
+.footer-link:hover { color: #FAF0E6; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 1.25rem; }
+  .hero { padding: 6.5rem 1.25rem 3rem; min-height: auto; }
+  .hero-tag { margin-bottom: 1.25rem; letter-spacing: 0.08em; font-size: 13px; }
+  .hero-sub { font-size: 16.5px; line-height: 1.65; margin-top: 1.25rem; }
+  .hero-actions { margin-top: 1.75rem; gap: 12px; }
+  .btn-ghost, .btn-safety { font-size: 15px; padding: 12px 22px; }
+  section { padding: 3.25rem 1.25rem; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+  .section-p { font-size: 16px; line-height: 1.7; }
+  footer { padding: 2rem 1.25rem; flex-direction: column; text-align: center; }
+  .footer-link { font-size: 15px; padding: 8px 4px; }
+}
+@media (max-width: 960px) {
+  .group { grid-template-columns: 1fr; padding: 2rem 0; }
+}
+@media (max-width: 768px) {
+  .hero.hero-people { padding: 6rem 1.25rem 2.25rem; }
+  .cards, .cards-3 { grid-template-columns: 1fr; }
+  .card { padding: 1.35rem 1.25rem; }
+  .card-lead { grid-template-columns: 1fr; gap: 1rem; }
+  .card-lead .avatar { width: 72px; height: 72px; font-size: 26px; }
+  .p-role, .p-note { font-size: 15px; }
+  .p-text, .open p { font-size: 16px; }
+  .p-link { font-size: 15.5px; padding: 8px 0; }
+  .p-links a { font-size: 15px; padding: 9px 14px; }
+  .btn-open { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav aria-label="Main">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-bars">
+      <span style="height:11px; background:#8B5E3C;"></span>
+      <span style="height:15px; background:#C4956A;"></span>
+      <span style="height:20px; background:#FAF0E6;"></span>
+      <span style="height:13px; background:#8B5E3C; opacity:0.5;"></span>
+    </div>
+    <span class="logo-wordmark">AGORA Lab</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+  <div class="nav-links" id="nav-links">
+    <a class="nav-link" href="index.html">Home</a>
+    <a class="nav-link" href="ai-safety.html">AI Safety</a>
+    <a class="nav-link" href="index.html#papers">Papers</a>
+    <a class="nav-link" href="index.html#research">Research</a>
+    <a class="nav-link" href="index.html#mango">MANGO</a>
+    <a class="nav-link" href="people.html" aria-current="page">People</a>
+    <a class="nav-link" href="index.html#join">Join</a>
+    <a class="nav-link cta" href="mailto:samar@bgsu.edu">Get in touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero hero-people" id="top">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-tag">AGORA Lab · Bowling Green State University</div>
+  <h1 class="hero-h1">People</h1>
+  <p class="hero-sub">AGORA Lab is a small group: a lab lead, graduate students and co-authors.</p>
+</section>
+
+<!-- PEOPLE
+     Each person is one <article class="card">. The circle shows initials.
+     To add a photo later: put <img src="photos/name.jpg" alt=""> inside <div class="avatar"> instead of the letters. -->
+<section id="people">
+  <div class="section-inner">
+
+    <div class="group" id="lead">
+      <h2 class="group-h">Lab lead</h2>
+      <div class="cards">
+        <article class="card card-lead" id="sara-amar">
+          <div class="avatar" aria-hidden="true">SA</div>
+          <div>
+            <h3 class="p-name">Sara Amar, PhD</h3>
+            <p class="p-role">Assistant Professor (Tenure-Track), Industrial &amp; Systems Engineering, Bowling Green State University · Program Coordinator, Systems Engineering · Founder &amp; PI, AGORA Lab</p>
+            <p class="p-text">Operations researcher studying when consequential decisions can be delegated to AI systems, how oversight of those systems fails, and how failures spread when many AI agents share the same models, data and evidence. Her field research looks at how AI and digital tools reshape operations and labor in small manufacturers and cooperatives.</p>
+            <p class="p-note">Methods: value of information · stochastic and multi-objective optimization · multi-criteria decision analysis · multi-agent simulation · Python LLM-agent pipelines. Also publishes as Sara Haddou Amar.</p>
+            <div class="p-links">
+              <a href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/saraamar" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://orcid.org/0000-0002-8774-2642" target="_blank" rel="noopener">ORCID</a>
+              <a href="https://doi.org/10.5281/zenodo.24325447" target="_blank" rel="noopener">Zenodo</a>
+              <a href="https://www.linkedin.com/in/sara-amar-phd-6658b84b" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="mailto:samar@bgsu.edu">Email</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group" id="students">
+      <h2 class="group-h">Students</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="avatar" aria-hidden="true">PhD</div>
+          <h3 class="p-name">Doctoral student</h3>
+          <p class="p-role">PhD candidate · Ecole Centrale Casablanca</p>
+          <p class="p-text">Works with the lab on logistics in cities, and is co-author on urban and circular-reverse logistics research.</p>
+          <a class="p-link" href="index.html#partners">Partner institutions</a>
+        </article>
+        <article class="card">
+          <div class="avatar" aria-hidden="true">MS</div>
+          <h3 class="p-name">MS student</h3>
+          <p class="p-role">Graduate Assistant and Teaching Assistant · School of Engineering, BGSU</p>
+          <p class="p-text">Thesis: how LLM agents rely on AI recommendations in supply chain decisions.</p>
+          <a class="p-link" href="ai-safety.html#line-3">Oversight of AI decisions</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="group" id="collaborators">
+      <h2 class="group-h">Collaborators</h2>
+      <div class="cards cards-3">
+        <article class="card">
+          <div class="avatar" aria-hidden="true">HM</div>
+          <h3 class="p-name">H. Mouhib</h3>
+          <p class="p-role">Co-author · Industry 5.0 &amp; cobot research</p>
+          <p class="p-text">Works with the lab on human factors and on the transition in manufacturing to Industry 5.0 and collaborative robots (cobots).</p>
+        </article>
+        <article class="card">
+          <div class="avatar" aria-hidden="true">KB</div>
+          <h3 class="p-name">K. Benchouk</h3>
+          <p class="p-role">Co-author · AI in STEM education</p>
+          <p class="p-text">Co-author with the lab of a Springer book chapter on generative AI in higher education.</p>
+        </article>
+        <article class="card">
+          <div class="avatar" aria-hidden="true">YK</div>
+          <h3 class="p-name">Y. Kessou</h3>
+          <p class="p-role">Research collaborator · Decarbonization</p>
+          <p class="p-text">First author of the IISE 2026 paper on how ready Moroccan companies are for decarbonization, a Best Paper finalist in the Sustainable Development Division.</p>
+          <a class="p-link" href="index.html#papers">See the paper in our list</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="open" id="open-positions">
+      <div>
+        <h2 class="open-h">MS &amp; PhD students welcome</h2>
+        <p>Seeking students with interest in ISE, AI in operations, and development economics.</p>
+      </div>
+      <a class="btn-open" href="mailto:samar@bgsu.edu?subject=AGORA%20Lab%20%E2%80%94%20Prospective%20Student">Inquire →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AGORA Lab</div>
+  <div class="footer-text">Applied Global Operations Research &amp; Analytics · Bowling Green State University · Bowling Green, Ohio</div>
+  <div class="footer-links">
+    <a class="footer-link" href="index.html">Home</a>
+    <a class="footer-link" href="ai-safety.html">AI Safety</a>
+    <a class="footer-link" href="mailto:samar@bgsu.edu">Contact</a>
+  </div>
+</footer>
+
+<script>
+/* Phone menu: opens with the Menu button, closes with Escape, a link, or a click outside. */
+(function () {
+  var nav = document.querySelector('nav');
+  var button = nav.querySelector('.nav-toggle');
+  var links = document.getElementById('nav-links');
+  function isOpen() { return links.classList.contains('open'); }
+  function setOpen(open) {
+    links.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+  }
+  button.addEventListener('click', function () { setOpen(!isOpen()); });
+  links.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { setOpen(false); button.focus(); }
+  });
+  document.addEventListener('click', function (e) { if (isOpen() && !nav.contains(e.target)) setOpen(false); });
+  nav.addEventListener('focusout', function (e) {
+    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) setOpen(false);
+  });
+})();
+</script>
+
+</body>
+</html>

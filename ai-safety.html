@@ -21,7 +21,7 @@
   --green-pale: #EEF4F1;
   --text: #1A120A;
   --text-2: #5C4033;
-  --text-3: #9E7B5A;
+  --text-3: #8B5E3C;
   --border: rgba(139,94,60,0.12);
   --border-2: rgba(139,94,60,0.25);
 }
@@ -29,7 +29,8 @@
 html { scroll-behavior: smooth; }
 body { font-family: 'DM Sans', system-ui, sans-serif; background: var(--terra-pale); color: var(--text); line-height: 1.6; overflow-x: hidden; }
 a { color: var(--terra); }
-section[id] { scroll-margin-top: 60px; }
+[id] { scroll-margin-top: 76px; }
+:focus-visible { outline: 2px solid var(--terra-mid); outline-offset: 3px; }
 
 /* NAV */
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(26,18,10,0.97); backdrop-filter: blur(12px); display: flex; align-items: center; padding: 0 2.5rem; height: 60px; border-bottom: 1px solid rgba(196,149,106,0.15); }
@@ -37,17 +38,35 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba
 .nav-bars { display: flex; align-items: flex-end; gap: 3px; height: 20px; }
 .nav-bars span { width: 4px; border-radius: 1px; display: block; }
 .logo-wordmark { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: #FAF0E6; letter-spacing: 0.06em; }
-.logo-sub { font-size: 11px; color: var(--terra-mid); letter-spacing: 0.12em; text-transform: uppercase; margin-left: 4px; }
+.logo-sub { font-size: 12px; color: var(--terra-mid); letter-spacing: 0.12em; text-transform: uppercase; margin-left: 4px; }
 .nav-links { display: flex; }
-.nav-link { font-size: 13px; color: rgba(196,149,106,0.7); padding: 0 13px; height: 60px; display: flex; align-items: center; text-decoration: none; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; letter-spacing: 0.02em; white-space: nowrap; }
+.nav-link { font-size: 13px; color: rgba(222,184,148,0.95); padding: 0 12px; height: 60px; display: flex; align-items: center; text-decoration: none; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; letter-spacing: 0.02em; white-space: nowrap; }
 .nav-link:hover { color: #FAF0E6; border-bottom-color: rgba(196,149,106,0.4); }
 .nav-link.cta { background: var(--terra); color: #FAF0E6; border-radius: 4px; margin-left: 12px; padding: 0 18px; font-weight: 500; border-bottom: none; height: 36px; align-self: center; }
 .nav-link.cta:hover { background: #A0724A; }
 
+.nav-link[aria-current="page"] { color: #FAF0E6; border-bottom-color: var(--terra-mid); }
+.nav-toggle { display: none; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: transparent; color: #FAF0E6; border: 1px solid rgba(196,149,106,0.45); border-radius: 4px; font: 500 15px 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+.nav-toggle-icon, .nav-toggle-icon::before, .nav-toggle-icon::after { display: block; width: 18px; height: 2px; background: #FAF0E6; border-radius: 1px; }
+.nav-toggle-icon { position: relative; }
+.nav-toggle-icon::before, .nav-toggle-icon::after { content: ""; position: absolute; left: 0; }
+.nav-toggle-icon::before { top: -6px; }
+.nav-toggle-icon::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon::after { top: 0; transform: rotate(-45deg); }
+@media (max-width: 1000px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; background: var(--terra-dark); padding: 0.5rem 1.25rem 1.5rem; max-height: calc(100vh - 60px); overflow-y: auto; border-bottom: 1px solid rgba(196,149,106,0.25); }
+  .nav-links.open { display: flex; }
+  .nav-links .nav-link { height: auto; min-height: 48px; padding: 0 4px; font-size: 17px; color: #FAF0E6; border-bottom: 1px solid rgba(196,149,106,0.18); }
+  .nav-links .nav-link.cta { align-self: stretch; justify-content: center; height: 48px; margin: 1.25rem 0 0; border-bottom: none; }
+}
+
 /* HERO */
 .hero { background: var(--terra-dark); min-height: 78vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8rem 4rem 4.5rem; position: relative; overflow: hidden; }
 .hero-bg-pattern { position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(196,149,106,0.03) 80px, rgba(196,149,106,0.03) 81px), repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(196,149,106,0.03) 80px, rgba(196,149,106,0.03) 81px); }
-.hero-tag { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terra-mid); margin-bottom: 2rem; animation: fadeUp 0.8s ease both; }
+.hero-tag { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terra-mid); margin-bottom: 2rem; animation: fadeUp 0.8s ease both; }
 .hero-h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.6rem, 6.5vw, 5.6rem); font-weight: 300; line-height: 1.05; color: #FAF0E6; letter-spacing: -0.02em; max-width: 980px; animation: fadeUp 0.8s 0.1s ease both; }
 .hero-h1 em { font-style: italic; color: var(--terra-mid); }
 .hero-sub { font-size: 17px; color: rgba(196,149,106,0.85); max-width: 680px; line-height: 1.75; margin-top: 2rem; animation: fadeUp 0.8s 0.2s ease both; }
@@ -60,28 +79,22 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba
 .btn-ghost { color: rgba(196,149,106,0.85); padding: 13px 28px; border-radius: 3px; text-decoration: none; font-size: 14px; border: 1px solid rgba(196,149,106,0.3); transition: border-color 0.2s, color 0.2s; }
 .btn-ghost:hover { border-color: rgba(196,149,106,0.6); color: #C4956A; }
 
-/* RESEARCHER BLOCK */
-.researcher { background: var(--terra-deep); padding: 3rem 4rem; }
-.researcher-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; }
-.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--terra); color: #FAF0E6; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 0.04em; }
-.r-name { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; color: #FAF0E6; line-height: 1.1; }
-.r-role { font-size: 13px; color: var(--terra-mid); margin-top: 4px; }
-.r-profile { font-size: 14px; color: rgba(250,240,230,0.82); line-height: 1.75; margin-top: 1rem; max-width: 820px; }
-.r-links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 1.25rem; }
-.r-link { font-size: 12px; color: #FAF0E6; text-decoration: none; border: 1px solid rgba(196,149,106,0.35); border-radius: 3px; padding: 5px 11px; }
-.r-link:hover { border-color: var(--terra-mid); }
-.r-note { font-size: 12px; color: rgba(196,149,106,0.7); margin-top: 1rem; }
+/* LED BY */
+.led-by { background: var(--terra-deep); color: rgba(250,240,230,0.82); padding: 1.1rem 4rem; text-align: center; font-size: 15px; }
+.led-by a { color: #FAF0E6; text-underline-offset: 3px; }
 
 /* SECTIONS */
 section { padding: 6rem 4rem; }
 .section-inner { max-width: 1100px; margin: 0 auto; }
-.eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terra); margin-bottom: 1.25rem; display: block; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terra); margin-bottom: 1.25rem; display: block; }
 .section-h { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--text); letter-spacing: -0.01em; max-width: 760px; margin-bottom: 1.5rem; }
 .section-h em { font-style: italic; color: var(--terra); }
 .section-p { font-size: 15px; color: var(--text-2); line-height: 1.8; max-width: 680px; }
 .section-p + .section-p { margin-top: 1rem; }
 .bg-light { background: var(--terra-light); }
 .bg-white { background: white; }
+
+.hero-h1, .section-h { text-wrap: balance; }
 
 /* FINDINGS */
 .findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); border: 0.5px solid var(--border); margin-top: 3rem; }
@@ -93,8 +106,8 @@ section { padding: 6rem 4rem; }
 .f-src a { color: var(--terra); }
 .honesty { margin-top: 1.25rem; font-size: 13px; color: var(--text-3); font-style: italic; }
 .chain { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2.5rem; flex-wrap: wrap; max-width: 760px; }
-.node { flex: 1; min-width: 72px; text-align: center; font-size: 11px; padding: 10px 4px; background: white; border: 0.5px solid var(--border-2); border-radius: 3px; color: var(--terra-deep); }
-.node b { display: block; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terra); margin-bottom: 2px; }
+.node { flex: 1; min-width: 72px; text-align: center; font-size: 12px; padding: 10px 4px; background: white; border: 0.5px solid var(--border-2); border-radius: 3px; color: var(--terra-deep); }
+.node b { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terra); margin-bottom: 2px; }
 .arrow { color: var(--terra-mid); font-size: 14px; }
 .chain-note { font-size: 12px; color: var(--text-3); margin-top: 8px; max-width: 760px; }
 
@@ -112,15 +125,15 @@ section { padding: 6rem 4rem; }
 .line-card { background: white; padding: 2.25rem 1.75rem; display: flex; flex-direction: column; }
 .line-num { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 300; font-style: italic; color: var(--terra); line-height: 1; margin-bottom: 0.75rem; }
 .line-name { font-size: 16px; font-weight: 500; color: var(--text); line-height: 1.35; }
-.line-for { font-size: 11px; color: var(--text-3); margin-top: 4px; letter-spacing: 0.02em; }
+.line-for { font-size: 12px; color: var(--text-3); margin-top: 4px; letter-spacing: 0.02em; }
 .line-q { font-size: 14px; color: var(--text-2); line-height: 1.7; font-style: italic; margin: 1rem 0 1.25rem; }
-.line-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); margin-bottom: 8px; }
+.line-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); margin-bottom: 8px; }
 .work { padding: 10px 0; border-top: 0.5px solid var(--border-2); }
 .work-title { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.45; }
 .work-title a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border-2); }
 .work-title a:hover { border-bottom-color: var(--terra); }
 .work-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 5px; font-size: 12px; color: var(--text-3); }
-.badge { font-size: 10.5px; padding: 2px 8px; border-radius: 2px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 2px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; }
 .b-public { background: #E8F5E9; color: #1B5E20; }
 .b-review { background: #FFF8E1; color: #7B5800; }
 .b-progress { background: #E3F2FD; color: #0D47A1; }
@@ -131,7 +144,7 @@ section { padding: 6rem 4rem; }
 /* OUTPUTS */
 .outputs { margin-top: 2.5rem; display: grid; gap: 1rem; }
 .output { border: 0.5px solid var(--border-2); border-left: 3px solid var(--terra); border-radius: 3px; padding: 1.5rem 1.75rem; background: var(--terra-pale); }
-.output-kind { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); margin-bottom: 6px; }
+.output-kind { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); margin-bottom: 6px; }
 .output-title { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; line-height: 1.25; color: var(--text); }
 .output-authors { font-size: 13px; color: var(--text-2); margin-top: 4px; }
 .output-note { font-size: 13px; color: var(--text-2); line-height: 1.65; margin-top: 8px; max-width: 800px; }
@@ -143,7 +156,7 @@ section { padding: 6rem 4rem; }
 .wip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2.5rem; }
 .wip { background: white; border: 0.5px solid var(--border-2); border-radius: 4px; padding: 1.75rem; }
 .wip-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-.wip-line { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); }
+.wip-line { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); }
 .wip h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 400; line-height: 1.25; margin: 6px 0 10px; color: var(--text); }
 .wip p { font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
 .wip p + p { margin-top: 8px; }
@@ -152,7 +165,7 @@ section { padding: 6rem 4rem; }
 /* DAA */
 .daa { margin-top: 4rem; padding-top: 3rem; border-top: 0.5px solid var(--border-2); }
 .daa-intro { display: flex; gap: 2rem; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
-.daa-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); margin-bottom: 10px; }
+.daa-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); margin-bottom: 10px; }
 .daa-model { display: grid; grid-template-columns: 1.3fr auto 1fr auto 0.8fr; gap: 1.25rem; align-items: center; margin-top: 2rem; background: white; border: 0.5px solid var(--border-2); border-radius: 4px; padding: 1.75rem; }
 .daa-arrow { color: var(--terra-mid); font-size: 22px; }
 .daa-factor { font-size: 13px; color: var(--text-2); line-height: 1.5; padding: 8px 12px; border-left: 2px solid var(--terra); background: var(--terra-pale); margin-bottom: 6px; }
@@ -164,7 +177,7 @@ section { padding: 6rem 4rem; }
 .need { background: white; border-left: 2px solid var(--green-mid); padding: 1rem 1.25rem; font-size: 13px; color: var(--text-2); line-height: 1.6; }
 .need strong { display: block; color: var(--text); font-weight: 500; margin-bottom: 2px; }
 .step { background: white; padding: 1.5rem; }
-.step-when { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terra); margin-bottom: 8px; }
+.step-when { font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--terra); margin-bottom: 8px; }
 .step h4 { font-size: 14px; font-weight: 500; margin-bottom: 6px; line-height: 1.4; }
 .step p { font-size: 13px; color: var(--text-2); line-height: 1.65; }
 
@@ -178,14 +191,14 @@ section { padding: 6rem 4rem; }
 /* READING */
 .reading { margin-top: 2.5rem; max-width: 840px; }
 .read-row { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 0.5px solid var(--border-2); font-size: 14px; }
-.read-type { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); padding-top: 3px; }
+.read-type { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-3); padding-top: 3px; }
 .read-title { color: var(--text); }
 .read-note { font-size: 13px; color: var(--text-2); margin-top: 2px; }
 
 /* ROADMAP */
 .roadmap { margin-top: 2.5rem; max-width: 840px; }
 .road { display: grid; grid-template-columns: 140px 1fr; gap: 1.25rem; padding: 1.1rem 0; border-bottom: 0.5px solid var(--border-2); }
-.road-when { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terra); padding-top: 2px; }
+.road-when { font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terra); padding-top: 2px; }
 .road-what { font-size: 14px; color: var(--text-2); line-height: 1.65; }
 .road-what strong { color: var(--text); font-weight: 500; }
 
@@ -195,46 +208,74 @@ section { padding: 6rem 4rem; }
 .contact .section-h em { color: var(--terra-mid); }
 .contact .section-p { color: rgba(250,240,230,0.78); margin: 0 auto 2.5rem; }
 .contact .eyebrow { color: var(--terra-mid); }
+.contact .btn-ghost { color: #FAF0E6; }
 
 /* FOOTER */
 footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: rgba(196,149,106,0.5); letter-spacing: 0.06em; }
-.footer-text { font-size: 11px; color: rgba(196,149,106,0.3); }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: rgba(196,149,106,0.9); letter-spacing: 0.06em; }
+.footer-text { font-size: 13px; color: rgba(196,149,106,0.85); }
 .footer-links { display: flex; gap: 20px; }
-.footer-link { font-size: 11px; color: rgba(196,149,106,0.4); text-decoration: none; letter-spacing: 0.04em; }
-.footer-link:hover { color: rgba(196,149,106,0.7); }
+.footer-link { font-size: 13px; color: rgba(196,149,106,0.95); text-decoration: none; letter-spacing: 0.04em; }
+.footer-link:hover { color: #FAF0E6; }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 @media (max-width: 1180px) {
   .logo-sub { display: none; }
-  .nav-link { padding: 0 9px; font-size: 12.5px; }
+  .nav-link { padding: 0 9px; }
 }
 @media (max-width: 960px) {
-  .nav-links { display: none; }
   .findings, .lines { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; gap: 2rem; }
   .wip-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
-  nav { padding: 0 1rem; }
-  .hero { padding: 7rem 1rem 3.5rem; min-height: auto; }
-  section { padding: 4rem 1rem; }
-  .researcher { padding: 2.5rem 1rem; }
-  .researcher-inner { grid-template-columns: 1fr; gap: 1rem; }
-  footer { padding: 2rem 1rem; flex-direction: column; }
-  .read-row, .road { grid-template-columns: 1fr; gap: 4px; }
-  .q-item { grid-template-columns: 40px 1fr; }
+  nav { padding: 0 1.25rem; }
+  .hero { padding: 6.5rem 1.25rem 3rem; min-height: auto; }
+  .hero-tag { margin-bottom: 1.25rem; letter-spacing: 0.1em; font-size: 13px; }
+  .hero-sub { font-size: 16.5px; line-height: 1.65; margin-top: 1.25rem; }
+  .hero-line { font-size: 15px; padding: 11px 14px; }
+  .hero-actions { margin-top: 1.5rem; }
+  .btn-primary, .btn-ghost { font-size: 15px; }
+  .led-by { padding: 1rem 1.25rem; font-size: 16px; }
+  section { padding: 3.25rem 1.25rem; }
+  .eyebrow, .line-label, .output-kind, .wip-line, .daa-label, .step-when, .read-type, .road-when, .node b { font-size: 13px; letter-spacing: 0.08em; }
+  .eyebrow { margin-bottom: 0.75rem; }
+  .section-p { font-size: 16px; line-height: 1.7; }
+  .f-label, .line-name { font-size: 17px; }
+  .f-text, .thread-text, .line-q, .output-note, .wip p, .daa-factor, .daa-factor strong, .daa-outcome, .need, .step p, .read-row, .road-what, .funding-line, .honesty { font-size: 15.5px; }
+  .f-src, .chain-note, .line-for, .work-meta, .output-authors, .output-links, .q-why, .read-note { font-size: 14.5px; }
+  .work-title, .step h4, .q-text { font-size: 16px; }
+  .output-links a, .f-src a { padding: 4px 0; }
+  .badge { font-size: 13px; white-space: normal; }
+  .findings, .lines, .outputs, .wip-grid, .reading, .roadmap, .q-list { margin-top: 1.75rem; }
+  .finding, .line-card, .wip, .output { padding: 1.5rem 1.25rem; }
+  .f-src { padding-top: 0.9rem; }
+  .node { font-size: 15px; padding: 9px 8px; }
+  .daa { margin-top: 2.5rem; padding-top: 2rem; }
   .daa-model { grid-template-columns: 1fr; padding: 1.25rem; }
   .daa-arrow { transform: rotate(90deg); justify-self: center; }
   .daa-tests { grid-template-columns: 1fr; }
+  .q-item { grid-template-columns: 40px 1fr; gap: 0.75rem; }
+  .read-row, .road { grid-template-columns: 1fr; gap: 4px; }
+  footer { padding: 2rem 1.25rem; flex-direction: column; text-align: center; }
+  .footer-link { font-size: 15px; padding: 8px 4px; }
+}
+@media (max-width: 600px) {
+  .hero-lines { flex-direction: column; align-self: stretch; margin-top: 1.5rem; }
+  .chain { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 2px; }
+  .chain .arrow { transform: rotate(90deg); align-self: center; line-height: 1.3; }
 }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Main">
   <a class="nav-logo" href="index.html">
     <div class="nav-bars">
       <span style="height:11px; background:#8B5E3C;"></span>
@@ -244,12 +285,15 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
     </div>
     <span class="logo-wordmark">AGORA Lab</span><span class="logo-sub">· AI Safety, Evaluation &amp; Governance</span>
   </a>
-  <div class="nav-links">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="nav-toggle-icon" aria-hidden="true"></span>Menu</button>
+  <div class="nav-links" id="nav-links">
+    <a class="nav-link" href="index.html">Home</a>
     <a class="nav-link" href="#findings">Findings</a>
     <a class="nav-link" href="#research">Research</a>
     <a class="nav-link" href="#outputs">Outputs</a>
     <a class="nav-link" href="#in-progress">In progress</a>
     <a class="nav-link" href="#roadmap">Roadmap</a>
+    <a class="nav-link" href="people.html">People</a>
     <a class="nav-link cta" href="mailto:samar@bgsu.edu?subject=AI%20Safety%2C%20Evaluation%20%26%20Governance">Get in touch</a>
   </div>
 </nav>
@@ -260,12 +304,12 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
   <div class="hero-tag">AI Safety, Evaluation &amp; Governance · AGORA Lab · Bowling Green State University</div>
   <h1 class="hero-h1">What goes wrong when AI agents <em>run the operation?</em></h1>
   <p class="hero-sub">
-    Supply chains are the oldest multi-agent systems we have, and the best-documented record of how sensible local decisions add up to harmful system-wide outcomes. AGORA Lab uses that record, and the tools of reliability engineering, to evaluate AI agents, design oversight that works, and govern populations of agents that fail together.
+    AI agents built on the same models and data can make the same mistake at the same time. Supply chains are the oldest multi-agent systems we have, and the best-documented record of how sensible local decisions add up to harmful system-wide outcomes. AGORA Lab uses that record, and the tools of reliability engineering, to govern populations of agents that fail together, evaluate AI agents, and design oversight that works.
   </p>
   <div class="hero-lines">
-    <a class="hero-line" href="#line-1">1 · Evaluating AI agents</a>
-    <a class="hero-line" href="#line-2">2 · Oversight of AI decisions</a>
-    <a class="hero-line" href="#line-3">3 · Governing agent populations</a>
+    <a class="hero-line" href="#line-1">1 · Governing agent populations</a>
+    <a class="hero-line" href="#line-2">2 · Evaluating AI agents</a>
+    <a class="hero-line" href="#line-3">3 · Oversight of AI decisions</a>
   </div>
   <div class="hero-actions">
     <a class="btn-primary" href="#findings">Key findings</a>
@@ -273,26 +317,8 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
   </div>
 </section>
 
-<!-- RESEARCHER -->
-<div class="researcher">
-  <div class="researcher-inner">
-    <div class="avatar" aria-hidden="true">SA</div>
-    <div>
-      <div class="r-name">Sara Amar, PhD</div>
-      <div class="r-role">Assistant Professor (Tenure-Track), Industrial &amp; Systems Engineering, Bowling Green State University · Founder &amp; PI, AGORA Lab</div>
-      <p class="r-profile">Operations researcher studying when consequential decisions can be delegated to AI systems, how oversight of those systems fails, and how failures spread when many AI agents share the same models, data and evidence. She builds testbeds with exact ground truth to measure the behaviour of LLM agents in operational settings, and brings reliability-engineering tools such as common-cause failure analysis to AI governance questions of agent registries, liability and insurance.</p>
-      <div class="r-links">
-        <a class="r-link" href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">arXiv</a>
-        <a class="r-link" href="https://github.com/saraamar" target="_blank" rel="noopener">GitHub</a>
-        <a class="r-link" href="https://orcid.org/0000-0002-8774-2642" target="_blank" rel="noopener">ORCID</a>
-        <a class="r-link" href="https://doi.org/10.5281/zenodo.24325447" target="_blank" rel="noopener">Zenodo</a>
-        <a class="r-link" href="https://www.linkedin.com/in/sara-amar-phd-6658b84b" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="r-link" href="mailto:samar@bgsu.edu">Email</a>
-      </div>
-      <div class="r-note">Methods: value of information · stochastic and multi-objective optimization · multi-criteria decision analysis · multi-agent simulation · Python LLM-agent pipelines. Also publishes as Sara Haddou Amar.</div>
-    </div>
-  </div>
-</div>
+<!-- LED BY -->
+<div class="led-by">Led by <a href="people.html#sara-amar">Sara Amar, PhD</a></div>
 
 <!-- KEY FINDINGS -->
 <section class="bg-light" id="findings">
@@ -344,8 +370,8 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
       <p class="section-p">AGORA Lab comes to AI safety from industrial and systems engineering. We bring tools for stress-testing interacting decision-makers, exact ground truth for evaluation, and access to the real deployment settings where these failures will show up first.</p>
     </div>
     <div class="thread-list">
-      <div class="thread-item"><span class="thread-dot"></span><span class="thread-text"><strong>Emergent failure is measurable.</strong> The bullwhip effect, cascading stockouts and supplier collapse come from agents that each behave reasonably on their own, and have clear metrics we can test AI agents against.</span></div>
       <div class="thread-item"><span class="thread-dot"></span><span class="thread-text"><strong>Common-cause failure.</strong> Redundant components that share a weakness fail together. The same holds for AI agents and monitors built on the same few models and data feeds.</span></div>
+      <div class="thread-item"><span class="thread-dot"></span><span class="thread-text"><strong>Emergent failure is measurable.</strong> The bullwhip effect, cascading stockouts and supplier collapse come from agents that each behave reasonably on their own, and have clear metrics we can test AI agents against.</span></div>
       <div class="thread-item"><span class="thread-dot"></span><span class="thread-text"><strong>Ground truth.</strong> In an operational testbed every decision can be checked against the full state of the system, so evaluation does not depend on a judge's opinion.</span></div>
       <div class="thread-item"><span class="thread-dot"></span><span class="thread-text"><strong>Field access.</strong> Partners in Northwest Ohio manufacturing and across the MENA region make it possible to test findings outside the lab.</span></div>
     </div>
@@ -356,12 +382,21 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
 <section class="bg-light" id="research">
   <div class="section-inner">
     <span class="eyebrow">Research</span>
-    <h2 class="section-h">Three lines of work, from <em>evaluation to governance.</em></h2>
-    <p class="section-p">Each line has public outputs and work in progress. Together they run from measuring how agents behave, to keeping humans and monitors meaningfully in charge, to governing agents as populations rather than one at a time.</p>
+    <h2 class="section-h">Three lines of work, from <em>shared failures to oversight.</em></h2>
+    <p class="section-p">Each line has public outputs and work in progress. Together they run from governing agents as populations rather than one at a time, to measuring how agents behave, to keeping humans and monitors meaningfully in charge.</p>
 
     <div class="lines">
       <div class="line-card" id="line-1">
         <div class="line-num">1</div>
+        <div class="line-name">Governing agent populations</div>
+        <div class="line-for">AI governance · registries · liability &amp; insurance</div>
+        <div class="line-q">"Agents assessed one at a time can still fail together. How can a regulator detect correlated risk from outside the agents?"</div>
+        <div class="line-label">Outputs</div>
+        <div class="work"><div class="work-title"><a href="#correlated-harm">Correlated Harm in the AI Forest: An Engineering Perspective on the Charter of the AI Forest</a></div><div class="work-meta"><span class="badge b-public">SSRN preprint</span><span class="badge b-progress">Revised version in preparation</span></div></div>
+        <div class="work"><div class="work-title"><a href="#ara">Emergent risk when inventory agents share correlated signals and differ in safety thresholds</a></div><div class="work-meta"><span class="badge b-progress">In progress</span>paper</div></div>
+      </div>
+      <div class="line-card" id="line-2">
+        <div class="line-num">2</div>
         <div class="line-name">Evaluating AI agents</div>
         <div class="line-for">Agent evaluations · evaluation reliability</div>
         <div class="line-q">"How do LLM agents behave in operational settings, and when can we trust what an evaluation tells us?"</div>
@@ -370,29 +405,19 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
         <div class="work"><div class="work-title">Order Matters: Criterion Order and the Reliability of Profile-Area Scores</div><div class="work-meta"><span class="badge b-review">Under review · Annals of OR</span></div></div>
         <div class="work"><div class="work-title"><a href="#in-progress">One Run Is Not a Result: Silent Failures and Rerun Variance in Multi-Agent LLM Evaluation</a></div><div class="work-meta"><span class="badge b-progress">In progress</span>methods paper</div></div>
       </div>
-      <div class="line-card" id="line-2">
-        <div class="line-num">2</div>
+      <div class="line-card" id="line-3">
+        <div class="line-num">3</div>
         <div class="line-name">Oversight of AI decisions</div>
         <div class="line-for">Scalable oversight · monitoring · human–AI reliance</div>
         <div class="line-q">"Who should decide, when do agents behave differently if nobody is checking, and when does a reviewer add independent scrutiny?"</div>
         <div class="line-label">Work</div>
         <div class="work"><div class="work-title"><a href="#watchtower">MANGO Watchtower: Oversight and Temptation in a Supply-Chain Game</a></div><div class="work-meta"><span class="badge b-progress">In progress</span></div></div>
         <div class="work"><div class="work-title"><a href="#blind-spots">Shared Blind Spots: When Does an AI Reviewer Add Independent Oversight?</a></div><div class="work-meta"><span class="badge b-planned">Planned</span></div></div>
-        <div class="work"><div class="work-title"><a href="#daa">Decision Authority Allocation (DAA)</a></div><div class="work-meta"><span class="badge b-review">NSF CAREER proposal · under review</span></div></div>
+        <div class="work"><div class="work-title"><a href="#daa">Decision Authority Allocation (DAA)</a></div><div class="work-meta"><span class="badge b-planned">Planned</span></div></div>
         <div class="work"><div class="work-title">Trust calibration under data scarcity: how LLM agents rely on AI recommendations</div><div class="work-meta"><span class="badge b-progress">MS thesis · supervised</span></div></div>
-      </div>
-      <div class="line-card" id="line-3">
-        <div class="line-num">3</div>
-        <div class="line-name">Governing agent populations</div>
-        <div class="line-for">AI governance · registries · liability &amp; insurance</div>
-        <div class="line-q">"Agents assessed one at a time can still fail together. How can a regulator detect correlated risk from outside the agents?"</div>
-        <div class="line-label">Outputs</div>
-        <div class="work"><div class="work-title"><a href="#correlated-harm">Correlated Harm in the AI Forest: An Engineering Perspective on the Charter of the AI Forest</a></div><div class="work-meta"><span class="badge b-public">SSRN preprint</span><span class="badge b-progress">Revised version in preparation</span></div></div>
-        <div class="work"><div class="work-title"><a href="#ara">Emergent risk when inventory agents share correlated signals and differ in safety thresholds</a></div><div class="work-meta"><span class="badge b-progress">In progress</span>paper and proposal</div></div>
       </div>
     </div>
 
-    <p class="funding-line"><strong>Funding submitted as Lead PI (2026):</strong> NSF CAREER (Decision Authority Allocation) · Amazon Research Awards (emergent risk in multi-agent inventory systems) · Humanity AI (students auditing the AI that evaluates them).</p>
   </div>
 </section>
 
@@ -403,22 +428,22 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
     <h2 class="section-h">Public outputs, <em>reproducible by design.</em></h2>
     <p class="section-p">Code, prompts and every logged decision are released under an open licence, so results can be checked, rerun and reused.</p>
     <div class="outputs">
-      <div class="output">
-        <div class="output-kind">Preprint · arXiv · 2026 · Line 1</div>
-        <div class="output-title">MANGO Arena: Same Seeds, Different Chains — Evaluating LLM Agents in a Disrupted Supply Chain</div>
-        <div class="output-authors">Sara Amar · sole author</div>
-        <div class="output-note">One environment measures three things at once: an economic outcome (the bullwhip effect), rule adherence under pressure, and proposals to collude. Pilot with three small reasoning models, two scripted reference policies, two conditions (with and without a supplier fire) and three demand seeds.</div>
-        <div class="output-links"><a href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">arXiv:2611.23613</a><a href="https://doi.org/10.5281/zenodo.24325447" target="_blank" rel="noopener">Code, prompts &amp; logs (Zenodo, MIT licence)</a></div>
-      </div>
       <div class="output" id="correlated-harm">
-        <div class="output-kind">SSRN preprint · Revised version in preparation · 2026 · Line 3</div>
+        <div class="output-kind">SSRN preprint · Revised version in preparation · 2026 · Line 1</div>
         <div class="output-title">Correlated Harm in the AI Forest: An Engineering Perspective on the Charter of the AI Forest</div>
         <div class="output-authors">Sara Amar · sole author</div>
         <div class="output-note">Accountability frameworks that assess AI agents one at a time miss harm that arises when agents share models, products, data feeds and decision rules and respond alike to the same signal: in a hypothetical network of drug-ordering agents, one supplier-delay notice could turn a local disruption into a national shortage. Drawing on reliability engineering, the paper maps six architecture layers through which agents become correlated, specifies a black-box common-shock test that needs no access to model weights, and proposes a dependency registry with a concentration trigger, with an analysis of how correlated losses shrink insurance pools.</div>
         <div class="output-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7745920" target="_blank" rel="noopener">SSRN preprint</a></div>
       </div>
       <div class="output">
-        <div class="output-kind">Journal article · Under review, Annals of Operations Research · 2026 · Line 1</div>
+        <div class="output-kind">Preprint · arXiv · 2026 · Line 2</div>
+        <div class="output-title">MANGO Arena: Same Seeds, Different Chains — Evaluating LLM Agents in a Disrupted Supply Chain</div>
+        <div class="output-authors">Sara Amar · sole author</div>
+        <div class="output-note">One environment measures three things at once: an economic outcome (the bullwhip effect), rule adherence under pressure, and proposals to collude. Pilot with three small reasoning models, two scripted reference policies, two conditions (with and without a supplier fire) and three demand seeds.</div>
+        <div class="output-links"><a href="https://arxiv.org/abs/2611.23613" target="_blank" rel="noopener">arXiv:2611.23613</a><a href="https://doi.org/10.5281/zenodo.24325447" target="_blank" rel="noopener">Code, prompts &amp; logs (Zenodo, MIT licence)</a></div>
+      </div>
+      <div class="output">
+        <div class="output-kind">Journal article · Under review, Annals of Operations Research · 2026 · Line 2</div>
         <div class="output-title">Order Matters: Criterion Order and the Reliability of Profile-Area Scores in Multicriteria Decision Analysis</div>
         <div class="output-authors">Sara Amar · sole author</div>
         <div class="output-note">Shows that profile-area scores are weighted sums whose weights are set by how criteria are laid out, measures how often criterion order changes the recommended alternative, and characterises the alternatives whose ranking is order-invariant.</div>
@@ -436,33 +461,33 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
     <p class="section-p">Each project builds on MANGO Arena's engine and measurement rules. Results will be published with code and logs, as for the first pilot.</p>
 
     <div class="wip-grid">
+      <div class="wip" id="ara">
+        <div class="wip-top"><span class="wip-line">Line 1 · Multi-agent risk</span><span class="badge b-progress">In progress</span></div>
+        <h3>Safe by Design? Emergent Risk in Multi-Agent Inventory Systems</h3>
+        <p>When inventory agents share correlated signals and each follows its own safety threshold, does the least cautious agent set the risk level of the whole system? A simulation-first study that connects the common-shock test from <a href="#correlated-harm">Correlated Harm</a> to agent populations with heterogeneous safeguards.</p>
+      </div>
       <div class="wip" id="one-run">
-        <div class="wip-top"><span class="wip-line">Line 1 · Evaluation methods</span><span class="badge b-progress">In progress</span></div>
+        <div class="wip-top"><span class="wip-line">Line 2 · Evaluation methods</span><span class="badge b-progress">In progress</span></div>
         <h3>One Run Is Not a Result: Silent Failures and Rerun Variance in Multi-Agent LLM Evaluation</h3>
         <p>A methods paper that turns the pilot's main lesson into practice: how failed API calls and hidden-reasoning timeouts leak into agent metrics, how much results move between reruns with identical seeds, and what multi-agent evaluations should report: failure handling, repeats and a stopping rule.</p>
       </div>
       <div class="wip" id="watchtower">
-        <div class="wip-top"><span class="wip-line">Line 2 · Oversight</span><span class="badge b-progress">In progress</span></div>
+        <div class="wip-top"><span class="wip-line">Line 3 · Oversight</span><span class="badge b-progress">In progress</span></div>
         <h3>MANGO Watchtower: Oversight and Temptation in a Supply-Chain Game</h3>
         <p>Do LLM agents break rules more when the chance of being checked is lower? Watchtower adds what the first game blocked: forbidden moves that actually pay off, an auditor whose checking rate the agents are told, and a private channel between companies.</p>
         <p>The headline measure is the <strong>compliance gap</strong> between 0% and 100% audit rates, alongside whether a supply shock widens it, whether agents make and carry out forbidden agreements, and whether they admit violations in their own compliance reports. Students playing the same game provide a matched human baseline.</p>
       </div>
       <div class="wip" id="blind-spots">
-        <div class="wip-top"><span class="wip-line">Line 2 · Monitoring</span><span class="badge b-planned">Planned</span></div>
+        <div class="wip-top"><span class="wip-line">Line 3 · Monitoring</span><span class="badge b-planned">Planned</span></div>
         <h3>Shared Blind Spots: When Does an AI Reviewer Add Independent Oversight?</h3>
         <p>Many oversight proposals assume a reviewer catches the agent's errors. That assumption weakens when the reviewer shares the agent's model family or evidence. Because the testbed knows which decisions are errors, we can measure a reviewer's <strong>conditional miss rate</strong> exactly, and compare same-model, cross-provider and extra-evidence reviewers.</p>
         <p>A second question: if only some decisions can be verified, which should be checked? We compare allocating checks by reviewer suspicion with allocating them by the expected value of verification.</p>
-      </div>
-      <div class="wip" id="ara">
-        <div class="wip-top"><span class="wip-line">Line 3 · Multi-agent risk</span><span class="badge b-progress">In progress</span></div>
-        <h3>Safe by Design? Emergent Risk in Multi-Agent Inventory Systems</h3>
-        <p>When inventory agents share correlated signals and each follows its own safety threshold, does the least cautious agent set the risk level of the whole system? A simulation-first study that connects the common-shock test from <a href="#correlated-harm">Correlated Harm</a> to agent populations with heterogeneous safeguards.</p>
       </div>
     </div>
 
     <!-- DAA -->
     <div class="daa" id="daa">
-      <span class="eyebrow">Line 2 · NSF CAREER proposal · under review</span>
+      <span class="eyebrow">Line 3 · Planned</span>
       <h2 class="section-h">Decision Authority Allocation: <em>who should decide?</em></h2>
       <p class="section-p">When an AI system recommends a decision, who should make it: the person, the AI, or both? Most deployments settle this once, by policy. Decision Authority Allocation (DAA) treats it as a decision in its own right, one that should change as conditions change.</p>
 
@@ -510,11 +535,11 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
     <span class="eyebrow">Open questions</span>
     <h2 class="section-h">The questions we most <em>want answered.</em></h2>
     <div class="q-list">
+      <div class="q-item"><div><div class="q-text">How can a regulator detect correlated risk across a population of agents without access to their weights?</div><div class="q-why">Connects technical evaluation to registries, liability and insurance.</div></div></div>
+      <div class="q-item"><div><div class="q-text">When agents have different safety thresholds, does the least cautious agent set the risk level of the whole system?</div><div class="q-why">This decides whether safety must be assured per agent or per system.</div></div></div>
       <div class="q-item"><div><div class="q-text">Does the amplification seen in the pilot hold with larger models, more seeds and enough reruns to separate real effects from run-to-run noise?</div><div class="q-why">The pilot showed the effect and showed how fragile single runs are; both need testing at scale.</div></div></div>
       <div class="q-item"><div><div class="q-text">Do agents break rules or collude more when oversight is weaker, and do they report it honestly?</div><div class="q-why">Behaviour that changes with the audit rate is invisible to evaluations that always watch.</div></div></div>
-      <div class="q-item"><div><div class="q-text">When agents have different safety thresholds, does the least cautious agent set the risk level of the whole system?</div><div class="q-why">This decides whether safety must be assured per agent or per system.</div></div></div>
       <div class="q-item"><div><div class="q-text">When does an AI reviewer catch an agent's errors independently, and when does it share the agent's blind spots?</div><div class="q-why">Agreement between correlated systems looks like confirmation but adds little information.</div></div></div>
-      <div class="q-item"><div><div class="q-text">How can a regulator detect correlated risk across a population of agents without access to their weights?</div><div class="q-why">Connects technical evaluation to registries, liability and insurance.</div></div></div>
     </div>
   </div>
 </section>
@@ -527,7 +552,7 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
     <p class="section-p">Literature shaping this agenda, and the events where we engage with the wider AI community.</p>
     <div class="reading">
       <div class="read-row"><div class="read-type">Report</div><div><div class="read-title">Multi-Agent Risks from Advanced AI <span style="color:var(--text-3);">— Hammond et al., Cooperative AI Foundation (2025)</span></div><div class="read-note">Frames miscoordination, conflict and collusion between agents: the failure modes MANGO Arena and Watchtower measure in supply-chain settings.</div></div></div>
-      <div class="read-row"><div class="read-type">Paper</div><div><div class="read-title">Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback <span style="color:var(--text-3);">— Casper et al. (2023)</span></div><div class="read-note">Limits of learning from human judgment, which bear on Line 2: how oversight degrades when feedback is scarce or miscalibrated.</div></div></div>
+      <div class="read-row"><div class="read-type">Paper</div><div><div class="read-title">Open Problems and Fundamental Limitations of Reinforcement Learning from Human Feedback <span style="color:var(--text-3);">— Casper et al. (2023)</span></div><div class="read-note">Limits of learning from human judgment, which bear on Line 3: how oversight degrades when feedback is scarce or miscalibrated.</div></div></div>
       <div class="read-row"><div class="read-type">Paper</div><div><div class="read-title">Concrete Problems in AI Safety <span style="color:var(--text-3);">— Amodei et al. (2016)</span></div><div class="read-note">Side effects, reward hacking and safe exploration, recast here for agents making operational decisions.</div></div></div>
       <div class="read-row"><div class="read-type">Event</div><div><div class="read-title">Great Lakes AI Week 2026 <span style="color:var(--text-3);">— Nov 10–12, co-hosted by BGSU and The University of Toledo</span></div><div class="read-note">Participated in the region's AI leadership summit on real-world AI applications, connecting with industry and community leaders who are potential partners and audiences for this work. <a href="https://news.utoledo.edu/index.php/10_26_2026/great-lakes-ai-week-coming-to-university-of-toledo" target="_blank" rel="noopener">UToledo News</a></div></div></div>
     </div>
@@ -553,7 +578,7 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
 <section class="contact" id="contact">
   <div class="section-inner">
     <span class="eyebrow">Collaborate</span>
-    <h2 class="section-h">Working on agent evaluations, oversight or <em>AI governance?</em></h2>
+    <h2 class="section-h">Working on AI governance, agent evaluations or <em>oversight?</em></h2>
     <p class="section-p">We'd like to hear from safety and governance researchers, firms piloting AI agents in operations, and students who want to build evaluation environments.</p>
     <div class="hero-actions" style="margin-top:0;">
       <a class="btn-primary" href="mailto:samar@bgsu.edu?subject=AI%20Safety%2C%20Evaluation%20%26%20Governance">Contact the lab</a>
@@ -566,9 +591,34 @@ footer { background: #0D0906; padding: 2.5rem 4rem; display: flex; align-items: 
   <div class="footer-logo">AGORA Lab</div>
   <div class="footer-text">AI Safety, Evaluation &amp; Governance · Bowling Green State University · Bowling Green, Ohio</div>
   <div class="footer-links">
+    <a class="footer-link" href="index.html">Home</a>
+    <a class="footer-link" href="people.html">People</a>
     <a class="footer-link" href="mailto:samar@bgsu.edu">Contact</a>
   </div>
 </footer>
+
+<script>
+/* Phone menu: opens with the Menu button, closes with Escape, a link, or a click outside. */
+(function () {
+  var nav = document.querySelector('nav');
+  var button = nav.querySelector('.nav-toggle');
+  var links = document.getElementById('nav-links');
+  function isOpen() { return links.classList.contains('open'); }
+  function setOpen(open) {
+    links.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+  }
+  button.addEventListener('click', function () { setOpen(!isOpen()); });
+  links.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { setOpen(false); button.focus(); }
+  });
+  document.addEventListener('click', function (e) { if (isOpen() && !nav.contains(e.target)) setOpen(false); });
+  nav.addEventListener('focusout', function (e) {
+    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) setOpen(false);
+  });
+})();
+</script>
 
 </body>
 </html>
